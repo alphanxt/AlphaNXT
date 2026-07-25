@@ -1,0 +1,23 @@
+kind = "mobile"
+previewPath = "/"
+title = "AlphaNXT"
+version = "1.0.0"
+id = "artifacts/alpha-nxt"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/" ]
+localPort = 20755
+
+[services.development]
+run = "pnpm --filter @workspace/alpha-nxt run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/alpha-nxt", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/alpha-nxt", "run", "serve" ]
+
+[services.env]
+PORT = "20755"
+BASE_PATH = "/"
